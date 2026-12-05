@@ -187,7 +187,7 @@ class FirstFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         Log.d(TAG, "onResume")
-        mapView.onResume()
+        if (::mapView.isInitialized) mapView.onResume()
 
         // Register receivers
         val filter = IntentFilter("LOCATION_UPDATED")
@@ -216,7 +216,7 @@ class FirstFragment : Fragment() {
     override fun onStart() {
         super.onStart()
         Log.d(TAG, "onStart")
-        mapView.onStart()
+        if (::mapView.isInitialized) mapView.onStart()
     }
 
     override fun onPause() {
@@ -228,29 +228,29 @@ class FirstFragment : Fragment() {
         } catch (e: Exception) {
             Log.e(TAG, "Error unregistering receivers", e)
         }
-        mapView.onPause()
+        if (::mapView.isInitialized) mapView.onPause()
     }
 
     override fun onStop() {
         super.onStop()
         Log.d(TAG, "onStop")
-        mapView.onStop()
+        if (::mapView.isInitialized) mapView.onStop()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        mapView.onSaveInstanceState(outState)
+        if (::mapView.isInitialized) mapView.onSaveInstanceState(outState)
     }
 
     override fun onLowMemory() {
         super.onLowMemory()
-        mapView.onLowMemory()
+        if (::mapView.isInitialized) mapView.onLowMemory()
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         Log.d(TAG, "onDestroyView")
-        mapView.onDestroy()
+        if (::mapView.isInitialized) mapView.onDestroy()
         _binding = null
     }
 
