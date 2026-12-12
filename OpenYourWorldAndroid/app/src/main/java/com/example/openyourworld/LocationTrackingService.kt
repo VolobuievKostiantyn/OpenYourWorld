@@ -32,6 +32,7 @@ import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Granularity
 import com.google.android.gms.location.Priority
 
 class LocationTrackingService : Service() {
@@ -127,7 +128,8 @@ class LocationTrackingService : Service() {
         )
             .setMinUpdateIntervalMillis(1000L)
             .setMinUpdateDistanceMeters(0f)
-            .setWaitForAccurateLocation(false)
+            .setWaitForAccurateLocation(true)
+            .setGranularity(Granularity.GRANULARITY_FINE)
             .build()
 
         fusedClient.requestLocationUpdates(request, callback, mainLooper)
