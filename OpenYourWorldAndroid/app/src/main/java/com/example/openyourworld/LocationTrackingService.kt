@@ -71,8 +71,8 @@ class LocationTrackingService : Service() {
                     val distance = loc.distanceTo(lastValidLocation!!)
                     val timeDeltaMs = loc.time - lastValidLocation!!.time
 
-                    // If more than 30 seconds have passed, reset baseline (user traveled or resumed after break)
-                    if (timeDeltaMs > 30_000L) {
+                    // If more than 10 seconds have passed, reset baseline (user traveled or resumed after break)
+                    if (timeDeltaMs > 10_000L) {
                         lastValidLocation = loc
                     } else {
                         if (distance > 500f) {
