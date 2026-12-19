@@ -28,11 +28,12 @@
         app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Current Position Button -->
-    <Button
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/button_current_position"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/current_position"
+        android:contentDescription="@string/current_position"
+        android:src="@android:drawable/ic_menu_mylocation"
         android:layout_margin="16dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
