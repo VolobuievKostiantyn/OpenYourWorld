@@ -28,6 +28,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.PopupMenu
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.example.openyourworld.databinding.FragmentFirstBinding
@@ -138,6 +140,28 @@ class FirstFragment : Fragment() {
                         }
                 }
             }
+        }
+
+        // Menu button (bottom-left)
+        binding.buttonMenu.setOnClickListener { view ->
+            val popup = PopupMenu(requireContext(), view)
+            popup.inflate(R.menu.menu_main)
+            popup.setOnMenuItemClickListener { item ->
+                when (item.itemId) {
+                    R.id.clear_map -> {
+                        val intent = Intent("CLEAR_MAP")
+                        intent.setPackage(requireContext().packageName)
+                        requireContext().sendBroadcast(intent)
+                        Toast.makeText(requireContext(), "Map cleared", Toast.LENGTH_SHORT).show()
+                        true
+                    }
+                    R.id.action_settings -> {
+                        true
+                    }
+                    else -> false
+                }
+            }
+            popup.show()
         }
 
 
