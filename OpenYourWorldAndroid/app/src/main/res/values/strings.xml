@@ -4,7 +4,6 @@
     <string name="clear_map">Clear Map</string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">World Map</string>
-    <string name="second_fragment_label">Statistics</string>
     <string name="next">Next</string>
     <string name="previous">Previous</string>
     <string name="current_position">Current Position</string>
